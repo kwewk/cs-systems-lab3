@@ -1,0 +1,147 @@
+:root {
+    --page: #eef0f2; --surface: #fff; --line: #d5d9de;
+    --text: #1f2933; --muted: #5b6672; --accent: #1f4ea8;
+    --ok: #1e7a46; --warn: #b7791f; --danger: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 15px/1.45 system-ui, sans-serif;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--warn);
+}
+
+.status[data-state="online"] .dot {
+    background: var(--ok);
+}
+
+.status[data-state="offline"] .dot {
+    background: var(--danger);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: start;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.panel h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+label span {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #b9c0c8;
+    border-radius: 3px;
+    font: inherit;
+}
+
+button {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #b9c0c8;
+    border-radius: 3px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f3f5f7;
+}
+
+.readout {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.readout div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.readout dt {
+    color: var(--muted);
+}
+
+.readout dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.scope {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px;
+}
+
+#plot-wrap {
+    width: 100%;
+    max-width: calc(100vh - 115px);
+    aspect-ratio: 1 / 1;
+    max-height: calc(100vh - 115px);
+    margin: 0 auto;
+}
+
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; padding: 12px; } }
